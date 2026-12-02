@@ -1,0 +1,25 @@
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width: 600px">
+
+    <h2>{{ titulo }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Salvar
+        </button>
+
+        <a href="/painel/" class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+    </form>
+
+</div>
+{% endblock %}
+```

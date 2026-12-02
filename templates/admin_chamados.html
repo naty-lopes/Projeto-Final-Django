@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Administração de chamados</h2>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Chamado</th>
+                    <th>Solicitante</th>
+                    <th>Atualização</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for c in chamados %}
+                <tr>
+                    <td>
+                        <a href="/chamado/{{c.pk}}/">
+                            #{{c.pk}} {{c.titulo}}
+                        </a>
+                    </td>
+
+                    <td>{{c.solicitante}}</td>
+
+                    <td>
+                        <form method="post" class="d-flex gap-2 flex-wrap">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="pk" value="{{c.pk}}">
+
+                            <select name="status" class="form-select">
+                                <option {% if c.status == 'Aberto' %}selected{% endif %}>
+                                    Aberto
+                                </option>
+
+                                <option {% if c.status == 'Em andamento' %}selected{% endif %}>
+                                    Em andamento
+                                </option>
+
+                                <option {% if c.status == 'Resolvido' %}selected{% endif %}>
+                                    Resolvido
+                                </option>
+                            </select>
+
+                            <select name="prioridade" class="form-select">
+                                <option {% if c.prioridade == 'Baixa' %}selected{% endif %}>
+                                    Baixa
+                                </option>
+
+                                <option {% if c.prioridade == 'Média' %}selected{% endif %}>
+                                    Média
+                                </option>
+
+                                <option {% if c.prioridade == 'Alta' %}selected{% endif %}>
+                                    Alta
+                                </option>
+                            </select>
+
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Salvar
+                            </button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'excluir_chamado' c.pk %}"
+                           class="btn btn-danger btn-sm">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4">
+                        Nenhum chamado cadastrado.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
